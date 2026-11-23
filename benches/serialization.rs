@@ -4,6 +4,7 @@ use pwmp_msg::{
     measurement::{HistoricMeasurement, MeasurementCollection},
     request::Request,
     version::Version,
+    wlan_stats::WiFiStats,
     Message,
 };
 use std::hint::black_box;
@@ -39,15 +40,16 @@ generate_benchmark!(
     benchmark_request_post_measurements_serialization,
     "Message(Request::PostMeasurements)::serialize",
     Message::new_request(
-        Request::PostMeasurements(MeasurementCollection {
-            temperature: 457,
-            humidity: 45,
-            air_pressure: Some(65520),
-            cpu_temp: 271,
-            battery: 4200,
-            wifi_ssid: "Hello, World!".try_into().unwrap(),
-            wifi_rssi: -45,
-        }),
+        Request::PostMeasurements {
+            measurements: MeasurementCollection {
+                temperature: 457,
+                humidity: 45,
+                air_pressure: Some(65520),
+                cpu_temp: 271,
+                battery: 4200,
+            },
+            wifi_stats: WiFiStats::new("Hello, World!", -45).unwrap(),
+        },
         55
     )
 );
@@ -65,8 +67,6 @@ generate_benchmark!(
                         air_pressure: Some(65520),
                         cpu_temp: 271,
                         battery: 4200,
-                        wifi_ssid: "Hello, World!".try_into().unwrap(),
-                        wifi_rssi: -45,
                     },
                     1_700_000_000 + i * 600
                 ))
