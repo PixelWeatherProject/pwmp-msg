@@ -4,6 +4,7 @@ use pwmp_msg::{
     measurement::{HistoricMeasurement, MeasurementCollection},
     request::Request,
     version::Version,
+    wlan_stats::WiFiStats,
     Message,
 };
 
@@ -32,15 +33,16 @@ generate_test!(
 
 generate_test!(
     can_deserialize_post_measurements,
-    Request::PostMeasurements(MeasurementCollection {
-        temperature: Temperature::default(),
-        humidity: 50,
-        air_pressure: Some(u16::MAX),
-        battery: BatteryVoltage::default(),
-        cpu_temp: Temperature::default(),
-        wifi_ssid: "ABC 123".try_into().unwrap(),
-        wifi_rssi: -15,
-    })
+    Request::PostMeasurements {
+        measurements: MeasurementCollection {
+            temperature: Temperature::default(),
+            humidity: 50,
+            air_pressure: Some(u16::MAX),
+            battery: BatteryVoltage::default(),
+            cpu_temp: Temperature::default(),
+        },
+        wifi_stats: WiFiStats::new("ABC 123", -15).unwrap(),
+    }
 );
 
 generate_test!(
@@ -53,8 +55,6 @@ generate_test!(
                 air_pressure: Some(u16::MAX),
                 battery: BatteryVoltage::default(),
                 cpu_temp: Temperature::default(),
-                wifi_ssid: "ABC 123".try_into().unwrap(),
-                wifi_rssi: -15,
             },
             1_700_000_000
         ),
