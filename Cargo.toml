@@ -19,8 +19,8 @@ name = "deserialization"
 harness = false
 
 [dependencies]
-postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
-serde = { version = "1.0.229", features = ["derive"] }
+postcard = { version = "1.2.0", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_bytes = "0.11.19"
 
 [dev-dependencies]
